@@ -1,0 +1,21 @@
+
+extends layout
+
+block content
+    .container
+        h1 Список задач
+
+        form#taskForm
+            input#taskTitle(
+                type="text"
+                placeholder="Введите название задачи"
+            )
+            button(type="submit") Добавить
+
+        h2 Мои задачи
+
+        ul#taskList
+            each task in tasks
+                li(data-id=task.id)
+                    span= task.title
+                    button.deleteBtn(type="button") Удалить
